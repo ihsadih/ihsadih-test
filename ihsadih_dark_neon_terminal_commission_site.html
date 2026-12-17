@@ -1,0 +1,1185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ihsadih.art — home.txt</title>
+
+  <!-- Monospace Font: JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            mono: ['"JetBrains Mono"', '"Fira Code"', 'ui-monospace', 'SFMono-Regular', 'Menlo', 'Monaco', 'Consolas', 'monospace'],
+          },
+          colors: {
+            pitch: '#050408',
+            termBg: '#07060b',
+            termCard: '#0c0a12',
+            neonPurple: '#b86bff',
+            softPurple: '#d8b4fe',
+            mutedPurple: '#8b7da6',
+            closedPink: '#f472b6',
+            termGreen: '#4ade80',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* =========================================================================
+       DARK RETRO-TERMINAL AESTHETIC (PITCH-BLACK + GLOWING PURPLE + GREEN)
+       ========================================================================= */
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: #030205;
+      color: #ede9fe;
+      font-family: "JetBrains Mono", "Fira Code", monospace;
+      margin: 0;
+      padding: 0;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Optional Subtle CRT Scanline + Dot Pattern on Outer Background */
+    body.crt-bg-on {
+      background-color: #030205;
+      background-image:
+        linear-gradient(rgba(184, 107, 255, 0.04) 1px, transparent 1px),
+        radial-gradient(rgba(184, 107, 255, 0.14) 1px, transparent 1px);
+      background-size: 100% 4px, 16px 16px;
+    }
+
+    /* Main Glowing Terminal Window */
+    .terminal-window {
+      background-color: #050408;
+      border: 1.5px solid #b86bff;
+      border-radius: 12px;
+      box-shadow:
+        0 0 18px rgba(184, 107, 255, 0.22),
+        0 0 42px rgba(184, 107, 255, 0.08),
+        inset 0 0 14px rgba(184, 107, 255, 0.06);
+      transition: max-width 100ms ease, border-radius 100ms ease;
+    }
+
+    .terminal-window.window-maximized {
+      max-width: 100% !important;
+      width: 100% !important;
+      min-height: 100vh !important;
+      border-radius: 0px !important;
+      margin: 0 !important;
+    }
+
+    /* Dashed Horizontal Dividers */
+    .dashed-divider {
+      border-top: 1.5px dashed rgba(184, 107, 255, 0.55);
+    }
+
+    .dashed-divider-subtle {
+      border-top: 1px dashed rgba(184, 107, 255, 0.32);
+    }
+
+    /* Crisp Terminal Buttons (Instant / 100ms transitions only) */
+    .term-btn {
+      background-color: #0a0810;
+      border: 1px solid rgba(184, 107, 255, 0.38);
+      border-radius: 6px;
+      color: #e9d5ff;
+      transition: border-color 100ms ease, background-color 100ms ease, box-shadow 100ms ease, color 100ms ease;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .term-btn:hover:not(:disabled) {
+      background-color: rgba(184, 107, 255, 0.12);
+      border-color: #b86bff;
+      color: #ffffff;
+      box-shadow: 0 0 10px rgba(184, 107, 255, 0.25);
+    }
+
+    .term-btn:disabled {
+      opacity: 0.3;
+      cursor: default;
+    }
+
+    /* Active / Selected State */
+    .term-selected {
+      background-color: rgba(184, 107, 255, 0.16) !important;
+      border-color: #b86bff !important;
+      color: #ffffff !important;
+      box-shadow: 0 0 12px rgba(184, 107, 255, 0.28);
+    }
+
+    /* Primary Neon Purple Action Button */
+    .term-btn-primary {
+      background-color: rgba(184, 107, 255, 0.18);
+      border: 1px solid #b86bff;
+      border-radius: 6px;
+      color: #ffffff;
+      box-shadow: 0 0 12px rgba(184, 107, 255, 0.24);
+      transition: background-color 100ms ease, box-shadow 100ms ease;
+      cursor: pointer;
+    }
+
+    .term-btn-primary:hover {
+      background-color: rgba(184, 107, 255, 0.28);
+      box-shadow: 0 0 16px rgba(184, 107, 255, 0.4);
+    }
+
+    /* Soft Neon Text Glows */
+    .glow-closed {
+      color: #f472b6;
+      text-shadow: 0 0 10px rgba(244, 114, 182, 0.65), 0 0 22px rgba(244, 114, 182, 0.25);
+    }
+
+    .glow-purple {
+      text-shadow: 0 0 10px rgba(184, 107, 255, 0.55);
+    }
+
+    .glow-green {
+      text-shadow: 0 0 8px rgba(74, 222, 128, 0.55);
+    }
+
+    .glow-heart {
+      filter: drop-shadow(0 0 8px rgba(184, 107, 255, 0.7));
+    }
+
+    /* Window Control Buttons */
+    .win-ctrl {
+      width: 28px;
+      height: 28px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 5px;
+      color: #d8b4fe;
+      transition: background-color 100ms ease, color 100ms ease, text-shadow 100ms ease;
+      cursor: pointer;
+    }
+
+    .win-ctrl:hover {
+      background-color: rgba(184, 107, 255, 0.16);
+      color: #ffffff;
+      text-shadow: 0 0 8px rgba(184, 107, 255, 0.8);
+    }
+
+    /* Minimal Dark Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #050408;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(184, 107, 255, 0.3);
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(184, 107, 255, 0.55);
+    }
+  </style>
+</head>
+
+<body class="min-h-screen flex items-center justify-center p-2 sm:p-5 md:p-8 selection:bg-neonPurple/35 selection:text-white">
+
+  <!-- =========================================================================
+       MAIN GLOWING TERMINAL WINDOW
+       ========================================================================= -->
+  <div id="terminal-window" class="terminal-window w-full max-w-[1020px] flex flex-col min-h-[calc(100vh-1rem)] sm:min-h-[650px] overflow-hidden">
+
+    <!-- 1. TITLE BAR -->
+    <header class="px-4 sm:px-5 py-3 flex items-center justify-between select-none shrink-0">
+      <!-- Left: >_ prompt + dynamic filename -->
+      <div class="flex items-center gap-3 min-w-0">
+        <span class="text-neonPurple font-bold text-sm sm:text-base glow-purple shrink-0">&gt;_</span>
+        <span id="window-filename" class="text-softPurple text-xs sm:text-sm tracking-wide truncate">
+          home.txt
+        </span>
+      </div>
+
+      <!-- Right: Crisp Windows Controls (— □ ×) -->
+      <div class="flex items-center gap-1 shrink-0 ml-2">
+        <button
+          type="button"
+          onclick="toggleMinimize()"
+          title="Minimize"
+          aria-label="Minimize"
+          class="win-ctrl text-sm font-bold"
+        >
+          —
+        </button>
+        <button
+          type="button"
+          onclick="toggleMaximize()"
+          title="Maximize / Restore"
+          aria-label="Maximize"
+          class="win-ctrl text-xs font-bold"
+        >
+          □
+        </button>
+        <button
+          type="button"
+          onclick="triggerCloseNotice()"
+          title="Close"
+          aria-label="Close"
+          class="win-ctrl text-base font-bold"
+        >
+          ×
+        </button>
+      </div>
+    </header>
+
+    <!-- 2. DASHED DIVIDER UNDER TITLE BAR -->
+    <div class="dashed-divider w-full shrink-0"></div>
+
+    <!-- 3. MINIMALIST TERMINAL NAVIGATION BAR -->
+    <nav id="term-nav" class="px-4 sm:px-5 py-2.5 flex flex-wrap items-center justify-between gap-3 dashed-divider-subtle border-t-0 border-b border-dashed border-neonPurple/30 select-none shrink-0" aria-label="Terminal Navigation">
+      <!-- History Back / Forward -->
+      <div class="flex items-center gap-1.5 shrink-0">
+        <button
+          id="nav-back"
+          type="button"
+          onclick="navigateHistory(-1)"
+          title="Back"
+          aria-label="Back"
+          disabled
+          class="term-btn px-2.5 py-1 text-xs"
+        >
+          ←
+        </button>
+        <button
+          id="nav-forward"
+          type="button"
+          onclick="navigateHistory(1)"
+          title="Forward"
+          aria-label="Forward"
+          disabled
+          class="term-btn px-2.5 py-1 text-xs"
+        >
+          →
+        </button>
+      </div>
+
+      <!-- Tab Buttons -->
+      <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
+        <button
+          type="button"
+          data-tab="home"
+          onclick="switchTab('home')"
+          class="tab-btn term-btn term-selected px-2.5 sm:px-3 py-1 text-xs tracking-wider"
+        >
+          <span class="tab-prefix text-termGreen glow-green mr-1">&gt;</span>[ HOME ]
+        </button>
+        <button
+          type="button"
+          data-tab="tos"
+          onclick="switchTab('tos')"
+          class="tab-btn term-btn px-2.5 sm:px-3 py-1 text-xs tracking-wider"
+        >
+          <span class="tab-prefix hidden text-termGreen glow-green mr-1">&gt;</span>[ TOS ]
+        </button>
+        <button
+          type="button"
+          data-tab="price"
+          onclick="switchTab('price')"
+          class="tab-btn term-btn px-2.5 sm:px-3 py-1 text-xs tracking-wider"
+        >
+          <span class="tab-prefix hidden text-termGreen glow-green mr-1">&gt;</span>[ PRICE ]
+        </button>
+        <button
+          type="button"
+          data-tab="order"
+          onclick="switchTab('order')"
+          class="tab-btn term-btn px-2.5 sm:px-3 py-1 text-xs tracking-wider"
+        >
+          <span class="tab-prefix hidden text-termGreen glow-green mr-1">&gt;</span>[ COMMISSION ME ]
+        </button>
+      </div>
+    </nav>
+
+    <!-- 4. MAIN CONTENT VIEWPORT -->
+    <main id="term-viewport" class="flex-1 px-5 sm:px-8 py-6 sm:py-8 overflow-y-auto flex flex-col justify-center">
+
+      <!-- ==================== TAB 1: HOME (home.txt) ==================== -->
+      <section id="tab-home" class="tab-panel w-full flex items-center justify-center">
+        <div class="flex flex-col md:flex-row items-center justify-center gap-8 md:gap-12">
+
+          <!-- Left Column: Pixel Spider Mascot Frame + Support Links -->
+          <div class="flex flex-col items-center shrink-0">
+            <div class="w-[216px] h-[216px] rounded-[8px] border border-dashed border-neonPurple/50 bg-[#08060e] p-3 flex items-center justify-center shadow-[inset_0_0_16px_rgba(184,107,255,0.08)]">
+              <!--
+                TO USE YOUR OWN CHARACTER ART:
+                Replace this <svg> with:
+                <img src="mascot.png" alt="IhSadih Mascot" class="w-full h-full object-contain" />
+              -->
+              <svg viewBox="0 0 16 16" class="w-40 h-40" shape-rendering="crispEdges" xmlns="http://www.w3.org/2000/svg" aria-label="Pixel Spider Mascot">
+                <!-- Subtle Web Cross -->
+                <rect x="7" y="0" width="2" height="3" fill="#2e1f47" />
+                <!-- Spider Legs (Purple) -->
+                <rect x="2" y="4" width="2" height="1" fill="#b86bff" />
+                <rect x="4" y="5" width="1" height="1" fill="#b86bff" />
+                <rect x="1" y="7" width="3" height="1" fill="#b86bff" />
+                <rect x="2" y="10" width="2" height="1" fill="#b86bff" />
+                <rect x="1" y="11" width="1" height="2" fill="#9333ea" />
+
+                <rect x="12" y="4" width="2" height="1" fill="#b86bff" />
+                <rect x="11" y="5" width="1" height="1" fill="#b86bff" />
+                <rect x="12" y="7" width="3" height="1" fill="#b86bff" />
+                <rect x="12" y="10" width="2" height="1" fill="#b86bff" />
+                <rect x="14" y="11" width="1" height="2" fill="#9333ea" />
+
+                <!-- Horns / Ears -->
+                <rect x="4" y="3" width="2" height="2" fill="#b86bff" />
+                <rect x="10" y="3" width="2" height="2" fill="#b86bff" />
+
+                <!-- Head (Crisp White/Light) -->
+                <rect x="5" y="4" width="6" height="5" fill="#f5f3ff" />
+                <rect x="4" y="5" width="8" height="3" fill="#f5f3ff" />
+                <!-- Purple Hair Bang -->
+                <rect x="4" y="4" width="3" height="2" fill="#a855f7" />
+
+                <!-- Glowing Green Eyes -->
+                <rect x="5" y="6" width="2" height="2" fill="#4ade80" />
+                <rect x="9" y="6" width="2" height="2" fill="#4ade80" />
+
+                <!-- Abdomen / Body -->
+                <rect x="5" y="9" width="6" height="4" fill="#181226" />
+                <rect x="6" y="13" width="4" height="1" fill="#181226" />
+                <!-- Purple Heart Mark on Body -->
+                <rect x="7" y="10" width="2" height="2" fill="#b86bff" />
+              </svg>
+            </div>
+
+            <div class="mt-4 mb-2 text-[10px] tracking-[0.18em] text-mutedPurple uppercase">
+              ▾ MY OC / SUPPORT ▾
+            </div>
+
+            <div class="grid grid-cols-3 gap-2 w-[216px]">
+              <a href="#" class="term-btn py-1.5 text-center text-xs">TH</a>
+              <a href="#" class="term-btn py-1.5 text-center text-xs">Boosty</a>
+              <a href="#" class="term-btn py-1.5 text-center text-xs">Lava</a>
+            </div>
+          </div>
+
+          <!-- Right Column: Status, Queue, Socials, YCH -->
+          <div class="flex flex-col items-center md:items-start text-center md:text-left">
+            <!-- Status Heading + Pixel Spider -->
+            <div class="flex items-center gap-3 flex-wrap justify-center md:justify-start">
+              <h1 class="text-xl sm:text-3xl tracking-[0.16em] text-white font-semibold">
+                STATUS: <span class="glow-closed font-bold">CLOSED</span>
+              </h1>
+              <!-- Small Pixel-Art Spider Icon -->
+              <svg viewBox="0 0 12 12" class="w-6 h-6 shrink-0" shape-rendering="crispEdges" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <rect x="4" y="3" width="4" height="5" fill="#f472b6" />
+                <rect x="3" y="4" width="6" height="3" fill="#f472b6" />
+                <rect x="1" y="2" width="2" height="1" fill="#f472b6" />
+                <rect x="9" y="2" width="2" height="1" fill="#f472b6" />
+                <rect x="0" y="5" width="3" height="1" fill="#f472b6" />
+                <rect x="9" y="5" width="3" height="1" fill="#f472b6" />
+                <rect x="1" y="8" width="2" height="1" fill="#f472b6" />
+                <rect x="9" y="8" width="2" height="1" fill="#f472b6" />
+                <rect x="4" y="4" width="1" height="1" fill="#050408" />
+                <rect x="7" y="4" width="1" height="1" fill="#050408" />
+              </svg>
+            </div>
+
+            <p class="mt-2 text-xs sm:text-sm text-mutedPurple">
+              until i'm done with my queue
+            </p>
+
+            <!-- 4 Filled Purple Dots + Queue Text -->
+            <div class="mt-3.5 flex items-center gap-3 text-xs text-mutedPurple">
+              <div class="flex items-center gap-1.5" aria-label="4 of 4 slots filled">
+                <span class="w-2.5 h-2.5 rounded-full bg-neonPurple shadow-[0_0_6px_rgba(184,107,255,0.8)] inline-block"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-neonPurple shadow-[0_0_6px_rgba(184,107,255,0.8)] inline-block"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-neonPurple shadow-[0_0_6px_rgba(184,107,255,0.8)] inline-block"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-neonPurple shadow-[0_0_6px_rgba(184,107,255,0.8)] inline-block"></span>
+              </div>
+              <span>Queue full · 0 / 4 slots</span>
+            </div>
+
+            <!-- 8 Square Monochrome/Purple Social Icon Buttons -->
+            <div class="mt-6 flex flex-wrap justify-center md:justify-start gap-2">
+              <!-- 1. FurAffinity (Paw) -->
+              <a href="#" title="FurAffinity" aria-label="FurAffinity" class="term-btn w-10 h-10 flex items-center justify-center">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor">
+                  <circle cx="7.5" cy="9.5" r="1.8" />
+                  <circle cx="11.5" cy="7" r="1.8" />
+                  <circle cx="15.5" cy="8" r="1.8" />
+                  <circle cx="18" cy="11.5" r="1.6" />
+                  <path d="M12.5 11.5c-2.5 0-4.8 1.9-5.2 4.3-.3 1.7 1 3.2 2.7 3.2 1 0 1.8-.4 2.5-.4s1.5.4 2.5.4c1.7 0 3-1.5 2.7-3.2-.4-2.4-2.7-4.3-5.2-4.3z" />
+                </svg>
+              </a>
+              <!-- 2. X / Twitter -->
+              <a href="#" title="X / Twitter" aria-label="X / Twitter" class="term-btn w-10 h-10 flex items-center justify-center">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+                </svg>
+              </a>
+              <!-- 3. Alt / Commissions -->
+              <a href="#" title="Alt / Commissions" aria-label="Alt / Commissions" class="term-btn w-10 h-10 flex items-center justify-center">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M18 6L6 18M6 6l12 12" />
+                </svg>
+              </a>
+              <!-- 4. Bluesky -->
+              <a href="#" title="Bluesky" aria-label="Bluesky" class="term-btn w-10 h-10 flex items-center justify-center">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M5.2 4.3C7.9 6.3 10.8 10.4 12 12.8c1.2-2.4 4.1-6.5 6.8-8.5 2-1.5 5.2-2.6 5.2 1 0 .7-.4 6.1-.7 7-.9 3-4 3.8-6.8 3.3 4.8.8 6.1 3.6 3.4 6.3-5.1 5.2-7.3-1.3-7.9-3-.1-.3-.1-.5-.1-.4 0-.1 0 .1-.1.4-.6 1.7-2.8 8.2-7.9 3-2.7-2.7-1.4-5.5 3.4-6.3-2.8.5-5.9-.3-6.8-3.3-.3-.9-.7-6.3-.7-7 0-3.6 3.2-2.5 5.2-1z" />
+                </svg>
+              </a>
+              <!-- 5. Telegram -->
+              <a href="#" title="Telegram" aria-label="Telegram" class="term-btn w-10 h-10 flex items-center justify-center">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M21.9 3.6L2.4 11.1c-1.3.5-1.3 1.3-.2 1.6l5 1.6 11.6-7.3c.5-.3 1-.1.6.2L10 15.6l-.4 5.2c.6 0 .8-.3 1.1-.6l2.6-2.5 5.4 4c1 .5 1.7.3 1.9-.9l3.5-16.4c.3-1.4-.5-2-2.2-.8z" />
+                </svg>
+              </a>
+              <!-- 6. Boosty / Link -->
+              <a href="#" title="Boosty" aria-label="Boosty" class="term-btn w-10 h-10 flex items-center justify-center">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z" />
+                </svg>
+              </a>
+              <!-- 7. Toyhouse / Portfolio -->
+              <a href="#" title="Toyhouse / Portfolio" aria-label="Toyhouse / Portfolio" class="term-btn w-10 h-10 flex items-center justify-center">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <rect x="3" y="3" width="18" height="18" rx="2" />
+                  <path d="M8 7v10M16 7v6" />
+                </svg>
+              </a>
+              <!-- 8. e621 -->
+              <a href="#" title="e621" aria-label="e621" class="term-btn w-10 h-10 flex items-center justify-center text-xs font-bold">
+                e6
+              </a>
+            </div>
+
+            <!-- 3 Action Buttons -->
+            <div class="mt-4 flex flex-wrap justify-center md:justify-start gap-2">
+              <a href="#" class="term-btn px-3.5 py-2 text-xs">
+                Check my FA for active YCH slots
+              </a>
+              <a href="#" class="term-btn px-3.5 py-2 text-xs">
+                YCH.art
+              </a>
+              <a href="#" class="term-btn px-3.5 py-2 text-xs">
+                ych.commishes
+              </a>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- ==================== TAB 2: TOS (tos.txt) ==================== -->
+      <section id="tab-tos" class="tab-panel hidden w-full max-w-[880px] mx-auto">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-7">
+          <!-- Column 1: GENERAL -->
+          <div>
+            <h2 class="text-xs font-bold tracking-[0.14em] text-white border-b border-dashed border-neonPurple/45 pb-2 mb-3.5">
+              <span class="text-neonPurple">&gt;</span> GENERAL
+            </h2>
+            <ul class="space-y-2.5 text-xs text-softPurple/90 leading-relaxed">
+              <li>Any species · NSFW / suggestive ok (18+ only).</li>
+              <li>Clear references required.</li>
+              <li>Major changes only at sketch stage; minor edits later.</li>
+              <li>English isn't my first language — please use simple words.</li>
+              <li>GMT+8, replies may be delayed.</li>
+            </ul>
+          </div>
+
+          <!-- Column 2: PAYMENT -->
+          <div>
+            <h2 class="text-xs font-bold tracking-[0.14em] text-white border-b border-dashed border-neonPurple/45 pb-2 mb-3.5">
+              <span class="text-neonPurple">&gt;</span> PAYMENT
+            </h2>
+            <ul class="space-y-2.5 text-xs text-softPurple/90 leading-relaxed">
+              <li>EUR / USD via Boosty or Lava.Top.</li>
+              <li>50% prepayment before sketch.</li>
+              <li>No refunds (due to sanctions in my country).</li>
+            </ul>
+          </div>
+
+          <!-- Column 3: PROCESS -->
+          <div>
+            <h2 class="text-xs font-bold tracking-[0.14em] text-white border-b border-dashed border-neonPurple/45 pb-2 mb-3.5">
+              <span class="text-neonPurple">&gt;</span> PROCESS
+            </h2>
+            <ul class="space-y-2.5 text-xs text-softPurple/90 leading-relaxed">
+              <li>Max 3 months (usually ~1 month).</li>
+              <li>I'll notify if delayed. Feel free to ping me.</li>
+              <li>Full personal rights; credit required when sharing.</li>
+              <li>Commercial use → ask me first.</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Dashed Horizontal Divider + Footer Note -->
+        <div class="mt-8 pt-5 dashed-divider">
+          <p class="text-xs sm:text-[13px] text-softPurple leading-relaxed">
+            By commissioning me, you help me feel independent and pay for my life (and house) ♡
+          </p>
+          <p class="mt-1.5 text-[11px] text-mutedPurple leading-relaxed">
+            You have no right to use my commissioned/personal works for commercial purposes, NFTs, AI training, or resale.
+          </p>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 3: PRICE (price.calc) ==================== -->
+      <section id="tab-price" class="tab-panel hidden w-full max-w-[900px] mx-auto">
+        <!-- Header Row -->
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-dashed border-neonPurple/40">
+          <div>
+            <h2 class="text-base sm:text-lg font-bold tracking-[0.14em] text-white glow-purple">
+              PRICE CALCULATOR
+            </h2>
+            <p class="text-xs text-mutedPurple mt-1">
+              Build your commission and preview the estimated cost
+            </p>
+          </div>
+
+          <!-- Currency Switcher -->
+          <div class="flex items-center gap-1.5 self-start sm:self-auto" role="group" aria-label="Currency Selector">
+            <button
+              type="button"
+              data-currency="EUR"
+              onclick="setCurrency('EUR')"
+              class="curr-btn term-btn term-selected text-xs px-3 py-1.5"
+            >
+              EUR €
+            </button>
+            <button
+              type="button"
+              data-currency="RUB"
+              onclick="setCurrency('RUB')"
+              class="curr-btn term-btn text-xs px-3 py-1.5"
+            >
+              RUB ₽
+            </button>
+            <button
+              type="button"
+              data-currency="USD"
+              onclick="setCurrency('USD')"
+              class="curr-btn term-btn text-xs px-3 py-1.5"
+            >
+              USD $
+            </button>
+          </div>
+        </div>
+
+        <!-- Two-Column Calculator Layout -->
+        <div class="mt-5 grid grid-cols-1 lg:grid-cols-[1fr_290px] gap-6 items-start">
+
+          <!-- Left Column: Options -->
+          <div class="space-y-5">
+
+            <!-- 1. COMMISSION TYPE -->
+            <div>
+              <div class="text-[11px] font-bold tracking-[0.12em] text-mutedPurple mb-2 uppercase">
+                1. COMMISSION TYPE
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                <!-- Illustration -->
+                <button
+                  type="button"
+                  data-type="illustration"
+                  onclick="selectType('illustration')"
+                  class="type-card term-btn term-selected text-left p-3.5"
+                >
+                  <div class="text-xs font-bold text-white">Illustration</div>
+                  <div class="text-[11px] text-mutedPurple mt-1">Full render + background</div>
+                </button>
+
+                <!-- Full Body -->
+                <button
+                  type="button"
+                  data-type="fullbody"
+                  onclick="selectType('fullbody')"
+                  class="type-card term-btn text-left p-3.5"
+                >
+                  <div class="text-xs font-bold text-white">Full Body</div>
+                  <div class="text-[11px] text-mutedPurple mt-1">Simple bg · sale until Apr 2027</div>
+                </button>
+
+                <!-- Icon -->
+                <button
+                  type="button"
+                  data-type="icon"
+                  onclick="selectType('icon')"
+                  class="type-card term-btn text-left p-3.5"
+                >
+                  <div class="text-xs font-bold text-white">Icon</div>
+                  <div class="text-[11px] text-mutedPurple mt-1">Portrait / headshot</div>
+                </button>
+
+                <!-- Reference Sheet -->
+                <button
+                  type="button"
+                  data-type="refsheet"
+                  onclick="selectType('refsheet')"
+                  class="type-card term-btn text-left p-3.5"
+                >
+                  <div class="text-xs font-bold text-white">Reference Sheet</div>
+                  <div class="text-[11px] text-mutedPurple mt-1">Front &amp; back + palette + headshot</div>
+                </button>
+              </div>
+            </div>
+
+            <!-- 2. OPTIONS -->
+            <div>
+              <div class="text-[11px] font-bold tracking-[0.12em] text-mutedPurple mb-2 uppercase">
+                2. OPTIONS
+              </div>
+              <div class="space-y-2">
+                <!-- Characters Stepper -->
+                <div class="rounded-[6px] border border-neonPurple/30 bg-[#0a0810] px-3.5 py-2.5 flex items-center justify-between gap-4">
+                  <div>
+                    <div class="text-xs font-bold text-white">Characters</div>
+                    <div class="text-[11px] text-mutedPurple mt-0.5">Each extra character: +60% of base price</div>
+                  </div>
+                  <div class="flex items-center gap-1.5 shrink-0">
+                    <button
+                      type="button"
+                      onclick="changeCharacters(-1)"
+                      aria-label="Decrease characters"
+                      class="term-btn w-7 h-7 flex items-center justify-center text-sm font-bold"
+                    >
+                      -
+                    </button>
+                    <div id="char-count" class="w-7 text-center text-xs font-bold text-white select-none">
+                      1
+                    </div>
+                    <button
+                      type="button"
+                      onclick="changeCharacters(1)"
+                      aria-label="Increase characters"
+                      class="term-btn w-7 h-7 flex items-center justify-center text-sm font-bold"
+                    >
+                      +
+                    </button>
+                  </div>
+                </div>
+
+                <!-- Complex Details Toggle -->
+                <div class="rounded-[6px] border border-neonPurple/30 bg-[#0a0810] px-3.5 py-2.5 flex items-center justify-between gap-4">
+                  <div>
+                    <div class="text-xs font-bold text-white">Complex details</div>
+                    <div class="text-[11px] text-mutedPurple mt-0.5">Wings, armor, intricate design — final fee discussed</div>
+                  </div>
+                  <button
+                    type="button"
+                    id="btn-complex"
+                    onclick="toggleComplex()"
+                    class="term-btn text-xs px-3.5 py-1.5 min-w-[54px]"
+                  >
+                    No
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- 3. CONTENT RATING -->
+            <div>
+              <div class="text-[11px] font-bold tracking-[0.12em] text-mutedPurple mb-2 uppercase">
+                3. CONTENT RATING
+              </div>
+              <div class="rounded-[6px] border border-neonPurple/30 bg-[#0a0810] px-3.5 py-2.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div>
+                  <div class="text-xs font-bold text-white">Rating</div>
+                  <div id="rating-hint" class="text-[11px] text-mutedPurple mt-0.5">SFW · standard, no extra fee</div>
+                </div>
+                <div class="flex items-center gap-1.5 shrink-0">
+                  <button
+                    type="button"
+                    data-rating="SFW"
+                    onclick="setRating('SFW')"
+                    class="rating-btn term-btn term-selected text-xs px-2.5 py-1.5"
+                  >
+                    SFW
+                  </button>
+                  <button
+                    type="button"
+                    data-rating="Suggestive"
+                    onclick="setRating('Suggestive')"
+                    class="rating-btn term-btn text-xs px-2.5 py-1.5"
+                  >
+                    Suggestive
+                  </button>
+                  <button
+                    type="button"
+                    data-rating="NSFW (18+)"
+                    onclick="setRating('NSFW (18+)')"
+                    class="rating-btn term-btn text-xs px-2.5 py-1.5"
+                  >
+                    NSFW (18+)
+                  </button>
+                </div>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- Right Column: Order Summary Box -->
+          <aside class="rounded-[8px] border border-dashed border-neonPurple/70 bg-[#090710] p-4 shadow-[0_0_16px_rgba(184,107,255,0.12)] lg:sticky lg:top-2">
+            <!-- Breakdown Line Items -->
+            <div id="summary-breakdown" class="space-y-2 text-xs pb-3 border-b border-dashed border-neonPurple/35">
+              <!-- Populated by JS -->
+            </div>
+
+            <!-- Estimated Total -->
+            <div class="pt-3">
+              <div class="text-[10px] tracking-[0.14em] text-mutedPurple uppercase">
+                ESTIMATED TOTAL
+              </div>
+              <div id="summary-total" class="text-2xl sm:text-3xl font-bold text-white glow-purple mt-1">
+                130 €
+              </div>
+              <div id="summary-prepay" class="text-[11px] text-mutedPurple mt-1.5">
+                50% prepayment: 65 €
+              </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="mt-4 space-y-2">
+              <button
+                type="button"
+                id="btn-copy-summary"
+                onclick="copyOrderSummary()"
+                class="term-btn-primary w-full py-2 px-3 text-xs font-bold"
+              >
+                Copy order summary
+              </button>
+              <button
+                type="button"
+                onclick="switchTab('order')"
+                class="term-btn w-full py-2 px-3 text-xs"
+              >
+                Go to Commission Me →
+              </button>
+            </div>
+          </aside>
+
+        </div>
+      </section>
+
+      <!-- ==================== TAB 4: COMMISSION ME (order.txt) ==================== -->
+      <section id="tab-order" class="tab-panel hidden relative w-full max-w-[620px] mx-auto text-center py-4 pb-12">
+        <h2 class="text-xl sm:text-2xl font-bold tracking-[0.18em] text-white glow-purple">
+          HOW TO ORDER
+        </h2>
+
+        <p class="mt-4 text-xs sm:text-[13px] text-softPurple leading-relaxed">
+          Please read my
+          <button
+            type="button"
+            onclick="switchTab('tos')"
+            class="text-neonPurple underline underline-offset-4 hover:text-white font-bold focus:outline-none"
+          >
+            ToS
+          </button>
+          first so we can avoid misunderstandings ♡
+        </p>
+
+        <p class="mt-2 text-xs text-mutedPurple leading-relaxed">
+          Send a DM on any platform below. Twitter DMs often hide messages in spam — if I don't reply within 2 days, message me on Telegram or FA.
+        </p>
+
+        <!-- 2x2 Grid of Platform Buttons -->
+        <div class="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          <a href="#" class="term-btn py-3.5 px-4 flex items-center justify-center gap-2 text-xs font-bold">
+            <span>Telegram</span>
+            <span class="text-[10px] text-termGreen border border-termGreen/45 bg-termGreen/10 px-1.5 py-0.5 rounded-[4px] font-normal">
+              preferred
+            </span>
+          </a>
+          <a href="#" class="term-btn py-3.5 px-4 flex items-center justify-center text-xs font-bold">
+            FurAffinity
+          </a>
+          <a href="#" class="term-btn py-3.5 px-4 flex items-center justify-center text-xs font-bold">
+            X / Twitter
+          </a>
+          <a href="#" class="term-btn py-3.5 px-4 flex items-center justify-center text-xs font-bold">
+            Bluesky
+          </a>
+        </div>
+
+        <!-- Full-Width Dashed Trello Button -->
+        <a href="#" class="mt-3.5 term-btn border-dashed block w-full py-2.5 px-4 text-xs">
+          Trello Queue — check current workload →
+        </a>
+
+        <div class="mt-6 text-xs text-mutedPurple">
+          ♡ thank you for choosing me ♡
+        </div>
+
+        <!-- Glowing Pixel-Art Purple Heart (Echoing Reference Terminal Aesthetic) -->
+        <div class="absolute right-0 bottom-0 pointer-events-none select-none" aria-hidden="true">
+          <svg viewBox="0 0 11 10" class="w-10 h-10 glow-heart" shape-rendering="crispEdges" xmlns="http://www.w3.org/2000/svg">
+            <rect x="2" y="1" width="2" height="1" fill="#b86bff" />
+            <rect x="7" y="1" width="2" height="1" fill="#b86bff" />
+            <rect x="1" y="2" width="4" height="1" fill="#c084fc" />
+            <rect x="6" y="2" width="4" height="1" fill="#c084fc" />
+            <rect x="1" y="3" width="9" height="2" fill="#b86bff" />
+            <rect x="2" y="5" width="7" height="1" fill="#b86bff" />
+            <rect x="3" y="6" width="5" height="1" fill="#a855f7" />
+            <rect x="4" y="7" width="3" height="1" fill="#a855f7" />
+            <rect x="5" y="8" width="1" height="1" fill="#9333ea" />
+          </svg>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- 5. BOTTOM STATUS BAR -->
+    <div class="dashed-divider w-full shrink-0"></div>
+    <footer class="px-4 sm:px-5 py-2.5 flex flex-wrap items-center justify-between gap-2 text-[11px] text-mutedPurple select-none shrink-0">
+      <!-- Left: >_ (green accent) + Copyright -->
+      <div class="flex items-center gap-2 min-w-0">
+        <span class="text-termGreen font-bold glow-green shrink-0">&gt;_</span>
+        <span id="status-left" class="truncate">© IhSadih. All rights reserved¿</span>
+      </div>
+
+      <!-- Right: [bg: off/on] toggle + Live GMT+8 Clock -->
+      <div class="flex items-center gap-3 shrink-0">
+        <button
+          type="button"
+          id="btn-bg-toggle"
+          onclick="toggleCrtBg()"
+          class="hover:text-white transition-colors duration-100 cursor-pointer focus:outline-none"
+          title="Toggle subtle CRT background pattern"
+        >
+          [bg: off]
+        </button>
+        <span id="live-clock" class="text-softPurple/90">
+          --:-- · GMT+8 🌙
+        </span>
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- Hidden textarea for reliable iframe clipboard copying -->
+  <textarea id="clipboard-helper" class="sr-only" aria-hidden="true"></textarea>
+
+  <script>
+    // =========================================================================
+    // STATE & DATA
+    // =========================================================================
+    const TAB_FILES = {
+      home: 'home.txt',
+      tos: 'tos.txt',
+      price: 'price.calc',
+      order: 'order.txt'
+    };
+
+    const tabHistory = ['home'];
+    let historyIndex = 0;
+
+    const COMMISSION_TYPES = {
+      illustration: { name: 'Illustration', eur: 130, oldEur: null },
+      fullbody:     { name: 'Full Body', eur: 50, oldEur: 90 },
+      icon:         { name: 'Icon', eur: 20, oldEur: null },
+      refsheet:     { name: 'Reference Sheet', eur: 130, oldEur: null }
+    };
+
+    const CURRENCY_CONFIG = {
+      EUR: { symbol: '€', rate: 1 },
+      RUB: { symbol: '₽', rate: 105 },
+      USD: { symbol: '$', rate: 1.08 }
+    };
+
+    const RATING_HINTS = {
+      'SFW': 'SFW · standard, no extra fee',
+      'Suggestive': 'Suggestive · 18+ only',
+      'NSFW (18+)': 'NSFW (18+) · 18+ only'
+    };
+
+    const calcState = {
+      currency: 'EUR',
+      type: 'illustration',
+      characters: 1,
+      complex: false,
+      rating: 'SFW'
+    };
+
+    // =========================================================================
+    // TAB NAVIGATION & HISTORY
+    // =========================================================================
+    function switchTab(tabId, pushToHistory = true) {
+      if (!TAB_FILES[tabId]) return;
+
+      // Expand if minimized
+      const viewport = document.getElementById('term-viewport');
+      if (viewport.classList.contains('hidden')) {
+        toggleMinimize();
+      }
+
+      document.querySelectorAll('.tab-panel').forEach(panel => {
+        panel.classList.add('hidden');
+      });
+      document.getElementById(`tab-${tabId}`).classList.remove('hidden');
+
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        const isActive = btn.dataset.tab === tabId;
+        btn.classList.toggle('term-selected', isActive);
+        const prefix = btn.querySelector('.tab-prefix');
+        if (prefix) {
+          prefix.classList.toggle('hidden', !isActive);
+        }
+      });
+
+      const filename = TAB_FILES[tabId];
+      document.getElementById('window-filename').textContent = filename;
+      document.title = `ihsadih.art — ${filename}`;
+
+      if (pushToHistory && tabHistory[historyIndex] !== tabId) {
+        tabHistory.splice(historyIndex + 1);
+        tabHistory.push(tabId);
+        historyIndex = tabHistory.length - 1;
+      }
+
+      updateHistoryButtons();
+    }
+
+    function navigateHistory(delta) {
+      const next = historyIndex + delta;
+      if (next >= 0 && next < tabHistory.length) {
+        historyIndex = next;
+        switchTab(tabHistory[historyIndex], false);
+      }
+    }
+
+    function updateHistoryButtons() {
+      document.getElementById('nav-back').disabled = historyIndex <= 0;
+      document.getElementById('nav-forward').disabled = historyIndex >= tabHistory.length - 1;
+    }
+
+    // =========================================================================
+    // WINDOW CONTROLS & CRT BG TOGGLE
+    // =========================================================================
+    let isMaximized = false;
+    let isMinimized = false;
+
+    function toggleMinimize() {
+      isMinimized = !isMinimized;
+      const win = document.getElementById('terminal-window');
+      const nav = document.getElementById('term-nav');
+      const viewport = document.getElementById('term-viewport');
+
+      nav.classList.toggle('hidden', isMinimized);
+      viewport.classList.toggle('hidden', isMinimized);
+
+      if (isMinimized) {
+        win.classList.remove('min-h-[calc(100vh-1rem)]', 'sm:min-h-[650px]', 'window-maximized');
+      } else {
+        win.classList.add('min-h-[calc(100vh-1rem)]', 'sm:min-h-[650px]');
+        if (isMaximized) win.classList.add('window-maximized');
+      }
+    }
+
+    function toggleMaximize() {
+      if (isMinimized) toggleMinimize();
+      isMaximized = !isMaximized;
+      const win = document.getElementById('terminal-window');
+      if (isMaximized) {
+        win.classList.add('window-maximized');
+        document.body.classList.remove('p-2', 'sm:p-5', 'md:p-8');
+      } else {
+        win.classList.remove('window-maximized');
+        document.body.classList.add('p-2', 'sm:p-5', 'md:p-8');
+      }
+    }
+
+    function triggerCloseNotice() {
+      const statusLeft = document.getElementById('status-left');
+      const original = '© IhSadih. All rights reserved¿';
+      statusLeft.textContent = 'process protected: terminal session cannot be terminated.';
+      statusLeft.classList.add('text-softPurple');
+      setTimeout(() => {
+        statusLeft.textContent = original;
+        statusLeft.classList.remove('text-softPurple');
+      }, 2000);
+    }
+
+    function toggleCrtBg() {
+      const isOn = document.body.classList.toggle('crt-bg-on');
+      const btn = document.getElementById('btn-bg-toggle');
+      btn.textContent = isOn ? '[bg: on]' : '[bg: off]';
+      btn.classList.toggle('text-neonPurple', isOn);
+    }
+
+    // =========================================================================
+    // PRICE CALCULATOR
+    // =========================================================================
+    function convertAmount(eurAmount, currency) {
+      const raw = eurAmount * CURRENCY_CONFIG[currency].rate;
+      if (currency === 'RUB') {
+        return Math.round(raw / 50) * 50;
+      }
+      return Math.round(raw);
+    }
+
+    function formatMoney(amount, currency) {
+      const formatted = amount.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+      return `${formatted} ${CURRENCY_CONFIG[currency].symbol}`;
+    }
+
+    function setCurrency(curr) {
+      calcState.currency = curr;
+      document.querySelectorAll('.curr-btn').forEach(btn => {
+        btn.classList.toggle('term-selected', btn.dataset.currency === curr);
+      });
+      renderSummary();
+    }
+
+    function selectType(typeKey) {
+      calcState.type = typeKey;
+      document.querySelectorAll('.type-card').forEach(card => {
+        card.classList.toggle('term-selected', card.dataset.type === typeKey);
+      });
+      renderSummary();
+    }
+
+    function changeCharacters(delta) {
+      const next = calcState.characters + delta;
+      if (next >= 1 && next <= 10) {
+        calcState.characters = next;
+        document.getElementById('char-count').textContent = next;
+        renderSummary();
+      }
+    }
+
+    function toggleComplex() {
+      calcState.complex = !calcState.complex;
+      const btn = document.getElementById('btn-complex');
+      btn.textContent = calcState.complex ? 'Yes' : 'No';
+      btn.classList.toggle('term-selected', calcState.complex);
+      renderSummary();
+    }
+
+    function setRating(rating) {
+      calcState.rating = rating;
+      document.getElementById('rating-hint').textContent = RATING_HINTS[rating];
+      document.querySelectorAll('.rating-btn').forEach(btn => {
+        btn.classList.toggle('term-selected', btn.dataset.rating === rating);
+      });
+      renderSummary();
+    }
+
+    function renderSummary() {
+      const item = COMMISSION_TYPES[calcState.type];
+      const baseEur = item.eur;
+      const extraChars = calcState.characters - 1;
+      const extraEur = extraChars * (baseEur * 0.6);
+      const totalEur = baseEur + extraEur;
+
+      const curr = calcState.currency;
+      const baseDisplay = convertAmount(baseEur, curr);
+      const extraDisplay = convertAmount(extraEur, curr);
+      const totalDisplay = convertAmount(totalEur, curr);
+      const prepayDisplay = Math.round(totalDisplay / 2);
+
+      let html = `
+        <div class="flex items-center justify-between gap-2">
+          <span class="text-mutedPurple">${item.name}</span>
+          <span class="text-white">${formatMoney(baseDisplay, curr)}</span>
+        </div>
+      `;
+
+      if (extraChars > 0) {
+        html += `
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-mutedPurple">Extra characters (×${extraChars})</span>
+            <span class="text-white">+${formatMoney(extraDisplay, curr)}</span>
+          </div>
+        `;
+      }
+
+      if (calcState.complex) {
+        html += `
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-mutedPurple">Complex details</span>
+            <span class="text-softPurple">discussed</span>
+          </div>
+        `;
+      }
+
+      html += `
+        <div class="flex items-center justify-between gap-2">
+          <span class="text-mutedPurple">Rating</span>
+          <span class="text-white">${calcState.rating}</span>
+        </div>
+      `;
+
+      document.getElementById('summary-breakdown').innerHTML = html;
+      document.getElementById('summary-total').textContent = formatMoney(totalDisplay, curr);
+      document.getElementById('summary-prepay').textContent = `50% prepayment: ${formatMoney(prepayDisplay, curr)}`;
+    }
+
+    function copyOrderSummary() {
+      const item = COMMISSION_TYPES[calcState.type];
+      const baseEur = item.eur;
+      const extraChars = calcState.characters - 1;
+      const totalEur = baseEur + extraChars * (baseEur * 0.6);
+      const curr = calcState.currency;
+      const totalDisplay = convertAmount(totalEur, curr);
+      const prepayDisplay = Math.round(totalDisplay / 2);
+
+      const summaryText = [
+        `Commission Order — IhSadih`,
+        `Type: ${item.name}`,
+        `Characters: ${calcState.characters}`,
+        `Complex details: ${calcState.complex ? 'Yes (final fee discussed)' : 'No'}`,
+        `Rating: ${calcState.rating}`,
+        `Estimated Total: ${formatMoney(totalDisplay, curr)} (50% prepayment: ${formatMoney(prepayDisplay, curr)})`
+      ].join('\n');
+
+      const helper = document.getElementById('clipboard-helper');
+      helper.value = summaryText;
+      helper.select();
+      try {
+        document.execCommand('copy');
+      } catch (e) {
+        if (navigator.clipboard) {
+          navigator.clipboard.writeText(summaryText).catch(() => {});
+        }
+      }
+
+      const btn = document.getElementById('btn-copy-summary');
+      btn.innerHTML = `<span class="text-termGreen glow-green">&gt; copied!</span>`;
+      setTimeout(() => {
+        btn.textContent = 'Copy order summary';
+      }, 1800);
+    }
+
+    // =========================================================================
+    // LIVE GMT+8 CLOCK
+    // =========================================================================
+    function updateClock() {
+      const now = new Date();
+      const utcMs = now.getTime() + now.getTimezoneOffset() * 60000;
+      const gmt8 = new Date(utcMs + 8 * 3600000);
+      const hh = String(gmt8.getHours()).padStart(2, '0');
+      const mm = String(gmt8.getMinutes()).padStart(2, '0');
+      document.getElementById('live-clock').textContent = `${hh}:${mm} · GMT+8 🌙`;
+    }
+
+    // =========================================================================
+    // INIT
+    // =========================================================================
+    updateClock();
+    setInterval(updateClock, 15000);
+    renderSummary();
+  </script>
+</body>
+</html>
